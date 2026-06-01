@@ -8,22 +8,34 @@ A fast, modular local PC search engine written in modern C++20.
 - **Console Interface**: Interactive CLI to enter keywords and instantly get results.
 
 ## Requirements
-- C++20 compatible compiler (MSVC, GCC, Clang)
-- CMake 3.20+
+- **Git** for downloading the code
+- **C++20 compatible compiler**. On Windows, we recommend installing the [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) and selecting the **"Desktop development with C++"** workload.
+- **CMake 3.20+**
 
-## Building the Project
+## Local PC Setup & Installation
 
-1. Generate Build Files:
+1. **Clone the repository**
+   Open your terminal (PowerShell, Command Prompt, or Git Bash) and run:
+   ```bash
+   git clone https://github.com/calordddd/LocalSearchEngine.git
+   cd LocalSearchEngine
+   ```
+
+2. **Generate Build Files**
+   Use CMake to configure the build environment:
    ```bash
    cmake -B build
    ```
-2. Build the Executable:
+   *(Note: If you run into compiler errors on Windows, run this inside the "x64 Native Tools Command Prompt for VS" or use the VS Code CMake Tools extension).*
+
+3. **Build the Executable**
+   Compile the code into an executable:
    ```bash
    cmake --build build --config Release
    ```
 
 ## Running
-After building, run the executable:
+After a successful build, run the executable right from your terminal:
 ```bash
 ./build/Release/LocalSearchEngine.exe
 ```

@@ -1,19 +1,33 @@
 #pragma once
+
 #include <string>
 #include <vector>
 
 namespace lse {
+
+    // Represents a fully indexed file
+    struct IndexedFile {
+        std::string filename;   // lowercase filename
+        std::string fullPath;   // original file path
+        std::string content;    // lowercase file content
+    };
+
     class IndexManager {
     public:
         IndexManager() = default;
 
-        // Builds an index mapping from the scanned file paths
-        void buildIndex(const std::vector<std::string>& filePaths);
+        // Builds an index from scanned file paths
+        void buildIndex(
+            const std::vector<std::string>& filePaths
+        );
 
-        // Retrieves the built index (Pair of <lowercased_filename, full_file_path>)
-        const std::vector<std::pair<std::string, std::string>>& getIndex() const;
+        // Retrieves indexed files
+        const std::vector<IndexedFile>&
+        getIndex() const;
 
     private:
-        std::vector<std::pair<std::string, std::string>> indexedFiles_;
+        // Stores indexed file data
+        std::vector<IndexedFile> indexedFiles_;
     };
+
 }
